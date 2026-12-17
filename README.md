@@ -10,11 +10,13 @@ Página para clase: cuenta atrás para ver pasar la Estación Espacial Internaci
 - Cuenta atrás hasta el próximo paso sobre A Coruña o justo encima de Galicia.
 - Lista de pasos que podrían verse a simple vista en los próximos 10 días.
 - Modo proyector para la pizarra digital y modo reto para los alumnos.
+- **Más satélites:** capas de puntos que se encienden y apagan: los más brillantes, navegación (GPS, Galileo, GLONASS, BeiDou), tiempo y ciencia, y Starlink (miles de puntos; apagado de entrada).
 
 ## Archivos
 
 - `index.html`: la página.
-- `datos.json`: órbitas de los satélites (CelesTrak).
+- `datos.json`: órbitas de los satélites con cuenta atrás (CelesTrak).
+- `capas.json`, `starlink.json`: órbitas de las capas de puntos (CelesTrak, formato TLE).
 - `actualizar.py`: descarga las órbitas nuevas.
 - `manifest.json`, `sw.js`, `icons/`: lo necesario para instalarla como app.
 - `.github/workflows/datos.yml`: ejecuta `actualizar.py` cada día a las 5:17 UTC y guarda `datos.json`.

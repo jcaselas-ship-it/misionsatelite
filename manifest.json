@@ -1,0 +1,16 @@
+{
+  "name": "Misión satélite",
+  "short_name": "Satélites",
+  "description": "Cuenta atrás para ver pasar la Estación Espacial y otros satélites sobre A Coruña y Galicia.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1a2d",
+  "theme_color": "#0d1a2d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

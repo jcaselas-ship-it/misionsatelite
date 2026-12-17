@@ -16,6 +16,7 @@ Página para clase: cuenta atrás para ver pasar la Estación Espacial Internaci
 - `index.html`: la página.
 - `datos.json`: órbitas de los satélites (CelesTrak).
 - `actualizar.py`: descarga las órbitas nuevas.
+- `manifest.json`, `sw.js`, `icons/`: lo necesario para instalarla como app.
 - `.github/workflows/datos.yml`: ejecuta `actualizar.py` cada día a las 5:17 UTC y guarda `datos.json`.
 
 ## Puesta en marcha (una sola vez)
@@ -27,3 +28,9 @@ Página para clase: cuenta atrás para ver pasar la Estación Espacial Internaci
 Si la descarga falla un día, se conservan los datos anteriores. Si los datos tienen más de 3 días, la página lo avisa e intenta descargarlos ella misma de CelesTrak.
 
 Datos: [CelesTrak](https://celestrak.org). Mapa: © OpenStreetMap. Cálculo de órbitas: satellite.js.
+
+## App (PWA)
+
+Desde el móvil o el ordenador se puede instalar como app («Añadir a pantalla de inicio» o el icono de instalar del navegador). Sin conexión sigue funcionando con lo último descargado: las órbitas sirven varios días y el mapa muestra las zonas ya vistas.
+
+Al cambiar `index.html`, sube la `VERSION` de `sw.js` para que los dispositivos cojan la versión nueva.

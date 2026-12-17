@@ -2,6 +2,11 @@
 <title>Misión satélite</title>
 <meta name="description" content="Cuenta atrás para ver pasar la Estación Espacial y otros satélites sobre A Coruña y Galicia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🛰️%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d1a2d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Satélites">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{color-scheme:light dark;--f:#eef3f8;--t:#10233f;--p:#fff;--a:#0067b1;--b:#c4d3e3}
@@ -406,4 +411,5 @@ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
   const ok=[enAfrica(e.lon,e.lat), e.alt>10000, e.vel>25000][b.dataset.r];
   $('res').textContent=ok?tr("¡Reto conseguido!","Reto conseguido!","Challenge complete!"):tr("Este no lo cumple ahora. Prueba con otro.","Este non o cumpre agora. Proba con outro.","This one does not meet it now. Try another.");
 });
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>

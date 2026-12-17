@@ -1,0 +1,29 @@
+# Misión satélite
+
+Página para clase: cuenta atrás para ver pasar la Estación Espacial Internacional, la estación china Tiangong, el Hubble y otros satélites sobre A Coruña y Galicia. En castellano, gallego e inglés.
+
+**Ver la página:** https://jcaselas-ship-it.github.io/misionsatelite/
+
+## Qué hace
+
+- Mapa (o globo 3D) con la posición y la ruta de cada satélite, y la línea entre el día y la noche.
+- Cuenta atrás hasta el próximo paso sobre A Coruña o justo encima de Galicia.
+- Lista de pasos que podrían verse a simple vista en los próximos 10 días.
+- Modo proyector para la pizarra digital y modo reto para los alumnos.
+
+## Archivos
+
+- `index.html`: la página.
+- `datos.json`: órbitas de los satélites (CelesTrak).
+- `actualizar.py`: descarga las órbitas nuevas.
+- `.github/workflows/datos.yml`: ejecuta `actualizar.py` cada día a las 5:17 UTC y guarda `datos.json`.
+
+## Puesta en marcha (una sola vez)
+
+1. **Settings → Pages**: Source «Deploy from a branch», rama `main`, carpeta `/ (root)`.
+2. **Settings → Actions → General → Workflow permissions**: «Read and write permissions».
+3. **Actions → Actualizar satélites → Run workflow** para comprobar que funciona.
+
+Si la descarga falla un día, se conservan los datos anteriores. Si los datos tienen más de 3 días, la página lo avisa e intenta descargarlos ella misma de CelesTrak.
+
+Datos: [CelesTrak](https://celestrak.org). Mapa: © OpenStreetMap. Cálculo de órbitas: satellite.js.

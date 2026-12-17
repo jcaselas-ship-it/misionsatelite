@@ -1,0 +1,40 @@
+name: Actualizar satélites
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 actualizar.py
+      - name: Guardar datos.json si ha cambiado
+        id: guardar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add datos.json
+          if git diff --cached --quiet; then
+            echo "cambios=no" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Datos de satélites"
+            git pull --rebase
+            git push
+            echo "cambios=si" >> "$GITHUB_OUTPUT"
+          fi
+      # Los commits del bot no vuelven a publicar la página por sí solos.
+      # Solo funciona con Pages en "Deploy from a branch"; si falla, no marca el workflow en rojo.
+      - name: Publicar la página con los datos nuevos
+        if: steps.guardar.outputs.cambios == 'si'
+        continue-on-error: true
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
